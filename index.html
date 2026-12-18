@@ -10,14 +10,14 @@
   <meta property="og:description" content="A little one is on the way. Here's how you can help us get ready, from anywhere in the world.">
   <meta property="og:image" content="https://jennymaehasababy.vercel.app/images/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f3ede2">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍼</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="site.config.js"></script>
   <script>
-    // Apply theme before paint so there's no color flash.
     (function () {
       var q = new URLSearchParams(location.search).get("theme");
       document.documentElement.dataset.theme = q || (window.SITE && SITE.theme) || "neutral";
@@ -25,99 +25,129 @@
   </script>
 </head>
 <body>
+  <nav class="nav">
+    <span class="nav__logo">JM<span class="spark">✦</span>baby</span>
+    <a class="pill pill--dark" href="#give">Send some love ↓</a>
+  </nav>
+
   <header class="hero">
     <div class="hero__text">
-      <p class="eyebrow">A little one is on the way</p>
-      <h1>Jenny Mae is<br>having a baby!</h1>
-      <p class="lede">Boy or girl? We don't know yet, and we can't wait to find out together.</p>
+      <p class="tag"><span class="dot"></span> Little one on the way</p>
+      <h1>Jenny Mae is <em>having</em> a baby.</h1>
+      <p class="lede">Boy or girl? We have no idea yet, and honestly that's half the fun. Thanks for being here for it.</p>
       <p class="countdown" id="countdown" hidden></p>
-      <a class="btn btn--primary" href="#give">Ways to help</a>
+      <div class="hero__cta">
+        <a class="pill pill--accent" href="#give">Ways to help</a>
+        <a class="pill pill--ghost" href="#story">Why no registry?</a>
+      </div>
     </div>
-    <div class="hero__photo">
-      <img src="images/peak.jpg" alt="Jenny Mae and her partner on a lookout high above the city" width="1200" height="1600">
+
+    <div class="hero__art">
+      <figure class="polaroid polaroid--a"><img src="images/peak.jpg" alt="Jenny Mae and her partner on a lookout above Hong Kong" width="1200" height="1600"></figure>
+      <figure class="polaroid polaroid--b"><img src="images/selfie.jpg" alt="Jenny Mae and her partner taking a selfie under neon signs" width="1200" height="1600"></figure>
+      <svg class="badge" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="circ" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
+        <circle cx="100" cy="100" r="98" class="badge__bg"/>
+        <text class="badge__text"><textPath href="#circ" textLength="448" lengthAdjust="spacing">boy or girl? ✦ stay tuned ✦ boy or girl? ✦ stay tuned ✦</textPath></text>
+        <text x="100" y="118" text-anchor="middle" class="badge__q">?</text>
+      </svg>
     </div>
   </header>
 
+  <div class="marquee-wrap"><div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Diapers ✦ Onesies ✦ Crib ✦ Stroller ✦ Bottles ✦ Lullabies ✦ Checkups ✦ Tiny socks ✦ Car seat ✦ Naps ✦ </span>
+      <span>Diapers ✦ Onesies ✦ Crib ✦ Stroller ✦ Bottles ✦ Lullabies ✦ Checkups ✦ Tiny socks ✦ Car seat ✦ Naps ✦ </span>
+    </div>
+  </div>
+  </div>
+
   <main>
-    <section class="note">
-      <h2>A little note from us</h2>
-      <p>Thank you so much for stopping by. Jenny Mae lives in the Philippines, where the big U.S. baby registries don't ship, and packages sent from overseas often arrive late, damaged, or not at all. They can also come with surprise customs fees on her end.</p>
-      <p>So instead of a traditional registry, we're keeping it simple. If you'd like to help us get ready, a gift through one of the apps below lets us buy exactly what the baby needs, right there at home.</p>
-      <p class="note__soft">There's truly no pressure. Your love, prayers and good wishes already mean the world to us. 💛</p>
+    <section class="story" id="story">
+      <div class="story__label">
+        <p class="kicker">A little note</p>
+        <h2>Why no <em>registry?</em></h2>
+      </div>
+      <div class="story__body">
+        <p class="big">Jenny Mae lives in the Philippines, where the big U.S. baby registries don't ship.</p>
+        <p>Packages sent from overseas often arrive late, damaged, or not at all, and they can come with surprise customs fees on her end. So we're keeping it simple: if you'd like to help us get ready, a gift through one of the apps below lets us buy exactly what the baby needs, right there at home.</p>
+        <p class="soft">Truly no pressure. Your love, prayers and good wishes already mean the world to us. 💛</p>
+      </div>
     </section>
 
     <section class="helps">
-      <h2>What your gift helps with</h2>
-      <ul class="helps__grid">
-        <li><span aria-hidden="true">🧷</span>Diapers &amp; wipes</li>
-        <li><span aria-hidden="true">🛏️</span>Crib &amp; bedding</li>
-        <li><span aria-hidden="true">🚼</span>Stroller &amp; car seat</li>
-        <li><span aria-hidden="true">🍼</span>Bottles &amp; feeding</li>
-        <li><span aria-hidden="true">👶</span>Clothes for every size</li>
-        <li><span aria-hidden="true">🩺</span>Doctor visits &amp; checkups</li>
+      <p class="kicker">Where it goes</p>
+      <h2>Your gift helps with</h2>
+      <ul class="bento">
+        <li class="bento__big"><span>🧷</span><b>Diapers &amp; wipes</b><small>About a thousand of them, apparently.</small></li>
+        <li><span>🛏️</span><b>Crib &amp; bedding</b></li>
+        <li><span>🚼</span><b>Stroller &amp; car seat</b></li>
+        <li><span>🍼</span><b>Bottles &amp; feeding</b></li>
+        <li><span>👶</span><b>Clothes for every size</b></li>
+        <li class="bento__wide"><span>🩺</span><b>Doctor visits &amp; checkups</b><small>Keeping Mama and baby healthy.</small></li>
       </ul>
     </section>
 
     <section class="give" id="give">
-      <h2>Ways to give</h2>
-      <p class="give__intro">Pick whichever app is easiest for you. The accounts are in <strong class="recipient">Scott Gramig</strong>'s name, and every gift goes to Jenny Mae and the baby. Adding a note like "For baby" helps us know who to thank!</p>
+      <p class="kicker kicker--light">Send some love</p>
+      <h2>Ways to <em>give</em></h2>
+      <p class="give__intro">Pick whichever app is easiest. The accounts are in <strong class="recipient">Scott Gramig</strong>'s name, and every gift goes to Jenny Mae and the baby. Add a note like "For baby" so we know who to thank!</p>
 
       <div class="cards">
-        <article class="card" data-method="venmo" hidden>
-          <h3 class="card__brand card__brand--venmo">Venmo</h3>
+        <article class="card card--venmo" data-method="venmo" hidden>
+          <div class="card__top"><h3>Venmo</h3><span class="chip">Tap to pay</span></div>
           <p class="card__handle" data-handle></p>
           <img class="card__qr" alt="Venmo QR code" data-qr>
           <div class="card__actions">
-            <a class="btn btn--primary" data-link target="_blank" rel="noopener">Open Venmo</a>
-            <button class="btn btn--ghost" data-copy>Copy</button>
+            <a class="pill pill--dark" data-link target="_blank" rel="noopener">Open app ↗</a>
+            <button class="pill pill--ghost" data-copy>Copy</button>
           </div>
         </article>
 
-        <article class="card" data-method="cashapp" hidden>
-          <h3 class="card__brand card__brand--cashapp">Cash App</h3>
+        <article class="card card--cashapp" data-method="cashapp" hidden>
+          <div class="card__top"><h3>Cash App</h3><span class="chip">Tap to pay</span></div>
           <p class="card__handle" data-handle></p>
           <img class="card__qr" alt="Cash App QR code" data-qr>
           <div class="card__actions">
-            <a class="btn btn--primary" data-link target="_blank" rel="noopener">Open Cash App</a>
-            <button class="btn btn--ghost" data-copy>Copy</button>
+            <a class="pill pill--dark" data-link target="_blank" rel="noopener">Open app ↗</a>
+            <button class="pill pill--ghost" data-copy>Copy</button>
           </div>
         </article>
 
-        <article class="card" data-method="zelle" hidden>
-          <h3 class="card__brand card__brand--zelle">Zelle</h3>
+        <article class="card card--zelle" data-method="zelle" hidden>
+          <div class="card__top"><h3>Zelle</h3><span class="chip">From your bank</span></div>
           <p class="card__handle" data-handle></p>
           <img class="card__qr" alt="Zelle QR code" data-qr>
           <p class="card__hint">Open your bank's app, choose Zelle, and send to this email.</p>
           <div class="card__actions">
-            <button class="btn btn--primary" data-copy>Copy email</button>
+            <button class="pill pill--dark" data-copy>Copy email</button>
           </div>
         </article>
 
-        <article class="card" data-method="paypal" hidden>
-          <h3 class="card__brand card__brand--paypal">PayPal</h3>
+        <article class="card card--paypal" data-method="paypal" hidden>
+          <div class="card__top"><h3>PayPal</h3><span class="chip">Tap to pay</span></div>
           <p class="card__handle" data-handle></p>
           <img class="card__qr" alt="PayPal QR code" data-qr>
           <div class="card__actions">
-            <a class="btn btn--primary" data-link target="_blank" rel="noopener">Open PayPal</a>
-            <button class="btn btn--ghost" data-copy>Copy</button>
+            <a class="pill pill--dark" data-link target="_blank" rel="noopener">Open app ↗</a>
+            <button class="pill pill--ghost" data-copy>Copy</button>
           </div>
         </article>
       </div>
-      <p class="give__tip">On a computer? Scan a code with your phone's camera.</p>
+      <p class="give__tip">On a computer? Point your phone's camera at a code.</p>
     </section>
 
-    <section class="gallery" aria-label="Photos">
-      <img src="images/selfie.jpg" alt="Jenny Mae and her partner smiling together" width="1200" height="1600">
-      <img src="images/lunch.jpg" alt="Lunch together at an outdoor cafe" width="1600" height="1200">
+    <section class="strip" aria-label="Photos">
+      <figure class="polaroid polaroid--c"><img src="images/lunch.jpg" alt="Lunch together at an outdoor cafe" width="1600" height="1200"></figure>
     </section>
 
     <section class="thanks">
-      <h2>Salamat po!</h2>
+      <h2 class="mega">Salamat <em>po!</em></h2>
       <p>From the bottom of our hearts, thank you for being part of this little one's story.</p>
     </section>
   </main>
 
-  <footer>Made with love for Jenny Mae &amp; baby</footer>
+  <footer>Made with love for Jenny Mae &amp; baby <span class="spark">✦</span></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
 </body>
