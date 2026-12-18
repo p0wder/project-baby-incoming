@@ -8,7 +8,7 @@
  */
 window.SITE = {
   theme: "neutral",
-  dueDate: "",
+  dueDate: "2027-06-01",
   recipientName: "Scott Gramig",
 
   venmo: {

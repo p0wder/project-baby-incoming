@@ -65,8 +65,19 @@ h1 { font-size: clamp(3.4rem, 9.5vw, 8rem); }
 h1 em { font-size: 1.08em; }
 .lede { font-size: clamp(1.1rem, 1.6vw, 1.3rem); max-width: 34ch; margin: 1.5rem 0 2rem; color: var(--muted); }
 .hero__cta { display: flex; gap: .75rem; flex-wrap: wrap; }
-.countdown { display: inline-block; font: 800 1.1rem "Bricolage Grotesque", sans-serif; background: var(--accent); border: 2px solid var(--ink); border-radius: 12px; padding: .3em .8em; margin: 0 0 1.5rem; transform: rotate(-2deg); }
-.countdown[hidden] { display: none; }
+.countdown { margin: 0 0 2rem; }
+.countdown[hidden], .countdown [hidden] { display: none; }
+.countdown__label { font-weight: 700; font-size: .9rem; margin: 0 0 .6rem; }
+.countdown__label span { color: var(--muted); font-weight: 500; }
+.countdown__grid { display: inline-flex; gap: .5rem; transform: rotate(-1.5deg); }
+.countdown__grid div {
+  background: var(--accent); border: 2px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink);
+  min-width: 4.4rem; padding: .45rem .6rem .35rem; text-align: center;
+}
+.countdown__grid div:first-child { background: var(--ink); color: var(--bg); }
+.countdown__grid b { display: block; font: 800 clamp(1.6rem, 3.2vw, 2.3rem)/1 "Bricolage Grotesque", sans-serif; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.countdown__grid small { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+.countdown__done { display: inline-block; font: 800 1.3rem "Bricolage Grotesque", sans-serif; background: var(--accent); border: 2px solid var(--ink); border-radius: 12px; padding: .3em .8em; }
 
 .hero__art { position: relative; aspect-ratio: 4/5; }
 .polaroid {

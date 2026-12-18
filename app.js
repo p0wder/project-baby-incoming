@@ -20,15 +20,28 @@
     document.querySelectorAll(".recipient").forEach(function (el) { el.textContent = S.recipientName; });
   }
 
-  // Optional countdown.
+  // Optional live countdown.
   if (S.dueDate) {
     var due = new Date(S.dueDate + "T00:00:00");
-    var days = Math.ceil((due - new Date()) / 86400000);
-    var el = document.getElementById("countdown");
-    if (days > 1) el.textContent = days + " days to go";
-    else if (days === 1) el.textContent = "Any day now!";
-    else el.textContent = "Baby is here! 🎉";
-    el.hidden = false;
+    var box = document.getElementById("countdown");
+    var label = box.querySelector(".countdown__label span");
+    if (label) label.textContent = "(due " + due.toLocaleDateString("en-US", { month: "long", day: "numeric" }) + ")";
+    var parts = {}; box.querySelectorAll("[data-cd]").forEach(function (el) { parts[el.dataset.cd] = el; });
+    box.hidden = false;
+    var tick = function () {
+      var ms = due - new Date();
+      if (ms <= 0) {
+        box.querySelector(".countdown__grid").hidden = true;
+        box.querySelector(".countdown__done").hidden = false;
+        return clearInterval(iv);
+      }
+      var t = Math.floor(ms / 1000);
+      parts.d.textContent = Math.floor(t / 86400);
+      parts.h.textContent = String(Math.floor(t / 3600) % 24).padStart(2, "0");
+      parts.m.textContent = String(Math.floor(t / 60) % 60).padStart(2, "0");
+      parts.s.textContent = String(t % 60).padStart(2, "0");
+    };
+    var iv = setInterval(tick, 1000); tick();
   }
 
   var toast = document.getElementById("toast"), timer;
