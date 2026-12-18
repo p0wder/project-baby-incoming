@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neutral">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jenny Mae is having a baby!</title>
+  <meta name="description" content="Jenny Mae has a little one on the way. Here's how you can help us get ready, from anywhere in the world.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jenny Mae is having a baby!">
+  <meta property="og:description" content="A little one is on the way. Here's how you can help us get ready, from anywhere in the world.">
+  <meta property="og:image" content="/images/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍼</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.config.js"></script>
+  <script>
+    // Apply theme before paint so there's no color flash.
+    (function () {
+      var q = new URLSearchParams(location.search).get("theme");
+      document.documentElement.dataset.theme = q || (window.SITE && SITE.theme) || "neutral";
+    })();
+  </script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__text">
+      <p class="eyebrow">A little one is on the way</p>
+      <h1>Jenny Mae is<br>having a baby!</h1>
+      <p class="lede">Boy or girl? We don't know yet, and we can't wait to find out together.</p>
+      <p class="countdown" id="countdown" hidden></p>
+      <a class="btn btn--primary" href="#give">Ways to help</a>
+    </div>
+    <div class="hero__photo">
+      <img src="images/peak.jpg" alt="Jenny Mae and her partner on a lookout high above the city" width="1200" height="1600">
+    </div>
+  </header>
+
+  <main>
+    <section class="note">
+      <h2>A little note from us</h2>
+      <p>Thank you so much for stopping by. Jenny Mae lives in the Philippines, where the big U.S. baby registries don't ship, and packages sent from overseas often arrive late, damaged, or not at all. They can also come with surprise customs fees on her end.</p>
+      <p>So instead of a traditional registry, we're keeping it simple. If you'd like to help us get ready, a gift through one of the apps below lets us buy exactly what the baby needs, right there at home.</p>
+      <p class="note__soft">There's truly no pressure. Your love, prayers and good wishes already mean the world to us. 💛</p>
+    </section>
+
+    <section class="helps">
+      <h2>What your gift helps with</h2>
+      <ul class="helps__grid">
+        <li><span aria-hidden="true">🧷</span>Diapers &amp; wipes</li>
+        <li><span aria-hidden="true">🛏️</span>Crib &amp; bedding</li>
+        <li><span aria-hidden="true">🚼</span>Stroller &amp; car seat</li>
+        <li><span aria-hidden="true">🍼</span>Bottles &amp; feeding</li>
+        <li><span aria-hidden="true">👶</span>Clothes for every size</li>
+        <li><span aria-hidden="true">🩺</span>Doctor visits &amp; checkups</li>
+      </ul>
+    </section>
+
+    <section class="give" id="give">
+      <h2>Ways to give</h2>
+      <p class="give__intro">Pick whichever app is easiest for you. The accounts are in <strong class="recipient">Scott Gramig</strong>'s name, and every gift goes to Jenny Mae and the baby. Adding a note like "For baby" helps us know who to thank!</p>
+
+      <div class="cards">
+        <article class="card" data-method="venmo" hidden>
+          <h3 class="card__brand card__brand--venmo">Venmo</h3>
+          <p class="card__handle" data-handle></p>
+          <img class="card__qr" alt="Venmo QR code" data-qr>
+          <div class="card__actions">
+            <a class="btn btn--primary" data-link target="_blank" rel="noopener">Open Venmo</a>
+            <button class="btn btn--ghost" data-copy>Copy</button>
+          </div>
+        </article>
+
+        <article class="card" data-method="cashapp" hidden>
+          <h3 class="card__brand card__brand--cashapp">Cash App</h3>
+          <p class="card__handle" data-handle></p>
+          <img class="card__qr" alt="Cash App QR code" data-qr>
+          <div class="card__actions">
+            <a class="btn btn--primary" data-link target="_blank" rel="noopener">Open Cash App</a>
+            <button class="btn btn--ghost" data-copy>Copy</button>
+          </div>
+        </article>
+
+        <article class="card" data-method="zelle" hidden>
+          <h3 class="card__brand card__brand--zelle">Zelle</h3>
+          <p class="card__handle" data-handle></p>
+          <img class="card__qr" alt="Zelle QR code" data-qr>
+          <p class="card__hint">Open your bank's app, choose Zelle, and send to this email.</p>
+          <div class="card__actions">
+            <button class="btn btn--primary" data-copy>Copy email</button>
+          </div>
+        </article>
+
+        <article class="card" data-method="paypal" hidden>
+          <h3 class="card__brand card__brand--paypal">PayPal</h3>
+          <p class="card__handle" data-handle></p>
+          <img class="card__qr" alt="PayPal QR code" data-qr>
+          <div class="card__actions">
+            <a class="btn btn--primary" data-link target="_blank" rel="noopener">Open PayPal</a>
+            <button class="btn btn--ghost" data-copy>Copy</button>
+          </div>
+        </article>
+      </div>
+      <p class="give__tip">On a computer? Scan a code with your phone's camera.</p>
+    </section>
+
+    <section class="gallery" aria-label="Photos">
+      <img src="images/selfie.jpg" alt="Jenny Mae and her partner smiling together" width="1200" height="1600">
+      <img src="images/lunch.jpg" alt="Lunch together at an outdoor cafe" width="1600" height="1200">
+    </section>
+
+    <section class="thanks">
+      <h2>Salamat po!</h2>
+      <p>From the bottom of our hearts, thank you for being part of this little one's story.</p>
+    </section>
+  </main>
+
+  <footer>Made with love for Jenny Mae &amp; baby</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
