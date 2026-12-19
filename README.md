@@ -17,4 +17,4 @@ To preview first, open the site with `?theme=boy` or `?theme=girl` on the end of
 
 ## Hosting
 
-Deployed on Vercel from the `main` branch. Every push redeploys automatically.
+Live at https://jennymaeiswithchild.com (Vercel, deployed from `main`). Every push redeploys automatically.
